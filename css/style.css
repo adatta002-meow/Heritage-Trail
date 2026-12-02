@@ -1,0 +1,321 @@
+/*
+  VOICE   Calm, proud museum guide — facts first, no hype.
+  IDEA    A terracotta frieze: monuments in order of age, like Paharpur's plaques.
+  PICTURE Hand-drawn SVG silhouettes of each monument, on era-coloured skies.
+  COLOUR  Brick red leads, warm ink on white, chinitikri blue as the accent.
+  TYPE    Anek Bangla for titles, Hind Siliguri for text — both carry Bangla script.
+  LAYOUT  Full-width bands, 1240px content, cards that stack on phones.
+*/
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #16110e);
+  --bg2: light-dark(#f6f1ec, #211a16);
+  --ink: light-dark(#1f1712, #f3ebe3);
+  --muted: light-dark(#6b5d53, #b9aa9e);
+  --line: light-dark(#e6dcd3, #3a2f28);
+  --brick: #a6402a;
+  --brick-dk: #7d2c1b;
+  --blue: light-dark(#1f4fa0, #8fb3ff);
+  --card: light-dark(#ffffff, #1e1814);
+  --shadow: 0 1px 2px rgb(40 20 10 / .06), 0 8px 24px rgb(40 20 10 / .08);
+  --r: 14px;
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark]  { color-scheme: dark }
+
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+html { scroll-padding-top: 80px }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16.5px/1.6 "Hind Siliguri", system-ui, sans-serif;
+  overflow-x: clip;
+}
+img, svg { display: block; max-width: 100% }
+a { color: var(--blue) }
+h1, h2, h3 { font-family: "Anek Bangla", "Hind Siliguri", sans-serif; line-height: 1.08; text-wrap: balance; margin: 0 }
+h1 { font-size: clamp(34px, 5vw, 52px); font-weight: 750 }
+h2 { font-size: clamp(26px, 3.4vw, 36px); font-weight: 700 }
+h3 { font-size: 21px; font-weight: 650 }
+p { margin: 0 0 1em }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(4vw, 16px) }
+.band { padding: clamp(36px, 5vw, 72px) 0 }
+.band.alt { background: var(--bg2) }
+.muted { color: var(--muted) }
+.bn { font-family: "Hind Siliguri", sans-serif; font-weight: 500 }
+.lead { font-size: 18px; max-width: 62ch; color: var(--muted) }
+.sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 28px }
+.sec-head p { margin: 8px 0 0; max-width: 60ch; color: var(--muted) }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 6px }
+
+/* ---------- header ---------- */
+.top { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line) }
+.top .wrap { display: flex; align-items: center; gap: 16px; min-height: 64px }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 700 20px "Anek Bangla", sans-serif; margin-right: auto }
+.brand svg { width: 34px; height: 34px; flex: none }
+.brand small { display: block; font: 500 12px "Hind Siliguri", sans-serif; color: var(--muted); margin-top: -2px }
+.nav { display: flex; gap: 4px; flex-wrap: wrap }
+.nav a { color: var(--ink); text-decoration: none; padding: 10px 14px; border-radius: 999px; font-weight: 500 }
+.nav a:hover { background: var(--bg2) }
+.nav a[aria-current=page] { background: var(--brick); color: #fff }
+.nav .count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; margin-left: 6px; border-radius: 99px; background: var(--blue); color: var(--bg); font-size: 12px; font-weight: 700 }
+.nav a[aria-current=page] .count { background: #fff; color: var(--brick) }
+.menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--ink); font-size: 20px; cursor: pointer }
+@media (max-width: 860px) {
+  .menu-btn { display: grid; place-items: center }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 64px; flex-direction: column; padding: 8px max(4vw, 16px) 16px; background: var(--bg); border-bottom: 1px solid var(--line) }
+  .nav.open { display: flex }
+  .nav a { padding: 12px 14px }
+}
+
+/* ---------- buttons, chips, inputs ---------- */
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid var(--brick); background: var(--brick); color: #fff; font: 600 16px "Hind Siliguri", sans-serif; text-decoration: none; cursor: pointer }
+.btn:hover { background: var(--brick-dk); border-color: var(--brick-dk) }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line) }
+.btn.ghost:hover { border-color: var(--brick); color: var(--brick) }
+.btn.light { background: #fff; color: var(--brick-dk); border-color: #fff }
+.btn.small { min-height: 36px; padding: 0 14px; font-size: 14px }
+.btn[aria-pressed=true] { background: var(--blue); border-color: var(--blue); color: var(--bg) }
+.chips { display: flex; flex-wrap: wrap; gap: 8px }
+.chip { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 500 15px "Hind Siliguri", sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px }
+.chip .dot { width: 10px; height: 10px; border-radius: 50% }
+.chip[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+.field { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px }
+input[type=search], select { min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 16px "Hind Siliguri", sans-serif; width: 100% }
+.tag { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--bg2); color: var(--ink); white-space: nowrap }
+.tag.era { color: #fff }
+.tag.unesco { background: var(--blue); color: var(--bg) }
+
+/* ---------- hero ---------- */
+.hero { background: var(--brick); color: #fff; position: relative; overflow: hidden }
+.hero .wrap { padding-top: clamp(40px, 6vw, 80px); position: relative; z-index: 1 }
+.hero h1 { max-width: 16ch }
+.hero .lead { color: rgb(255 255 255 / .86) }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0 }
+.frieze { width: 100%; height: clamp(150px, 18vw, 250px); margin-top: clamp(20px, 3vw, 40px) }
+.frieze-labels { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: var(--brick-dk); font-size: 13px; color: rgb(255 255 255 / .85) }
+.frieze-labels a { padding: 10px 12px; color: inherit; text-decoration: none; border-left: 1px solid rgb(255 255 255 / .12) }
+.frieze-labels a:hover { background: rgb(0 0 0 / .15) }
+.frieze-labels b { display: block; color: #fff; font-size: 14px }
+@media (max-width: 720px) { .frieze-labels { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
+.stat { border-top: 3px solid var(--brick); padding-top: 12px }
+.stat b { display: block; font: 700 clamp(30px, 4vw, 44px)/1 "Anek Bangla", sans-serif }
+.stat span { color: var(--muted); font-size: 15px }
+@media (max-width: 600px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+
+/* ---------- cards ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 22px }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)) }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); transition: transform .25s ease }
+.card:hover { transform: translateY(-4px) }
+.cover { position: relative; aspect-ratio: 5 / 3; background: #2a1c15; overflow: hidden }
+.cover svg, .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.cover .tag { position: absolute; left: 12px; top: 12px }
+.cover .tag.unesco { left: auto; right: 12px }
+.card-body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1 }
+.card h3 a { color: var(--ink); text-decoration: none }
+.card h3 a::after { content: ""; position: absolute; inset: 0 }
+.card { position: relative }
+.card .meta { font-size: 14px; color: var(--muted) }
+.card p { margin: 0; font-size: 15.5px }
+.card-foot { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px }
+.card-foot .btn { position: relative; z-index: 2 }
+.empty { padding: 48px 20px; text-align: center; border: 2px dashed var(--line); border-radius: var(--r); color: var(--muted) }
+
+/* ---------- explore filters ---------- */
+.filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; margin-bottom: 18px }
+.filter-row { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-bottom: 22px }
+.result-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; color: var(--muted) }
+@media (max-width: 600px) { .filters { grid-template-columns: 1fr } #era-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; width: 100% } #era-chips .chip { flex: none } }
+
+/* ---------- site detail ---------- */
+.detail-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center }
+.detail-hero .cover { border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow) }
+.crumbs { font-size: 14px; color: var(--muted); margin-bottom: 14px }
+.crumbs a { color: inherit }
+.detail-hero .bn { font-size: 22px; color: var(--muted); margin: 8px 0 14px }
+.detail-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; margin: 0 }
+.facts div { padding: 16px 18px; border-right: 1px solid var(--line) }
+.facts div:last-child { border-right: 0 }
+.facts dt { font-size: 13px; color: var(--muted) }
+.facts dd { margin: 2px 0 0; font: 650 19px/1.25 "Anek Bangla", sans-serif }
+.detail-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); margin-top: 36px }
+.story p { font-size: 17.5px; max-width: 66ch }
+.panel { background: var(--bg2); border-radius: var(--r); padding: 20px 22px; margin-bottom: 18px }
+.panel h3 { font-size: 18px; margin-bottom: 10px }
+.panel ul { margin: 0; padding-left: 20px }
+.panel li { margin: 6px 0 }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; font-size: 15px }
+.kv dt { color: var(--muted) }
+.kv dd { margin: 0 }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line) }
+.pager a { text-decoration: none; color: var(--ink); max-width: 48% }
+.pager small { display: block; color: var(--muted) }
+.pager b { font-family: "Anek Bangla", sans-serif; font-size: 19px }
+@media (max-width: 860px) {
+  .detail-hero, .detail-body { grid-template-columns: 1fr }
+}
+@media (max-width: 600px) {
+  .facts { grid-template-columns: 1fr }
+  .facts div { border-right: 0; border-bottom: 1px solid var(--line) }
+  .facts div:last-child { border-bottom: 0 }
+}
+
+/* ---------- timeline ---------- */
+.era-jump { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-top: 20px }
+.era-jump a { flex: none; text-decoration: none; color: #fff; padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 14px }
+.era-sec { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); padding: 40px 0; border-top: 1px solid var(--line) }
+.era-head { position: sticky; top: 90px; align-self: start }
+.era-head .range { font-weight: 700; font-size: 15px }
+.era-head h2 { margin: 6px 0 10px }
+.era-head p { color: var(--muted); font-size: 15.5px }
+.era-list { list-style: none; margin: 0; padding: 0 0 0 26px; border-left: 4px solid var(--era) }
+.era-item { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px; padding: 12px 0 22px }
+.era-item::before { content: ""; position: absolute; left: -36px; top: 18px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 4px solid var(--era) }
+.era-item .thumb { border-radius: 10px; overflow: hidden; aspect-ratio: 5/3 }
+.era-item .when { font-weight: 700; color: var(--era-ink, var(--ink)); font-size: 14px }
+.era-item h3 a { color: var(--ink) }
+.era-item p { margin: 4px 0 0; color: var(--muted); font-size: 15.5px }
+@media (max-width: 760px) {
+  .era-sec { grid-template-columns: 1fr }
+  .era-head { position: static }
+  .era-item { grid-template-columns: 1fr }
+  .era-item .thumb { max-width: 320px }
+}
+
+/* ---------- trail ---------- */
+.trail-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start }
+.stops { list-style: none; margin: 0; padding: 0; counter-reset: stop }
+.stop { display: grid; grid-template-columns: 44px 96px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); counter-increment: stop }
+.stop::before { content: counter(stop); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--brick); color: #fff; font: 700 18px "Anek Bangla", sans-serif }
+.stop .thumb { border-radius: 8px; overflow: hidden; aspect-ratio: 5/3 }
+.stop h3 { font-size: 18px }
+.stop h3 a { color: var(--ink) }
+.stop .meta { font-size: 14px; color: var(--muted) }
+.stop-tools { display: flex; gap: 6px }
+.icon-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 16px; cursor: pointer }
+.icon-btn:hover:not(:disabled) { border-color: var(--brick); color: var(--brick) }
+.icon-btn:disabled { opacity: .35; cursor: default }
+.trail-bar { display: flex; height: 12px; border-radius: 99px; overflow: hidden; margin: 14px 0 8px; background: var(--line) }
+.trail-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px }
+.suggest { border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; margin-bottom: 14px; background: var(--card) }
+.suggest h3 { font-size: 19px; margin-bottom: 6px }
+.suggest p { margin: 0 0 10px; color: var(--muted); font-size: 15px }
+.suggest ol { margin: 0 0 12px; padding-left: 20px; font-size: 15px }
+@media (max-width: 860px) { .trail-layout { grid-template-columns: 1fr } }
+@media (max-width: 560px) {
+  .stop { grid-template-columns: 40px minmax(0, 1fr); }
+  .stop .thumb { display: none }
+  .stop-tools { grid-column: 2 }
+}
+
+/* ---------- about ---------- */
+.prose { max-width: 70ch }
+.prose h2 { margin: 32px 0 12px }
+.src-list { columns: 2 320px; column-gap: 32px; padding-left: 20px; font-size: 15px }
+.src-list li { margin: 0 0 8px; break-inside: avoid }
+
+/* ---------- CTA + footer ---------- */
+.cta { background: var(--blue); color: var(--bg); border-radius: 20px; padding: clamp(28px, 5vw, 56px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px }
+.cta p { margin: 8px 0 0; opacity: .85; max-width: 52ch }
+.cta .btn.light { color: var(--blue); }
+footer { background: #1f1712; color: #d9cbbf; padding: 44px 0 28px; margin-top: 0 }
+footer .cols { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 28px }
+footer h4 { margin: 0 0 10px; color: #fff; font: 650 16px "Anek Bangla", sans-serif }
+footer a { color: #f0e4d8; text-decoration: none; display: block; padding: 3px 0 }
+footer a:hover { text-decoration: underline }
+footer .fine { border-top: 1px solid #3a2f28; margin-top: 28px; padding-top: 18px; font-size: 13px; color: #a8998c }
+@media (max-width: 680px) { footer .cols { grid-template-columns: 1fr 1fr } footer .cols > :first-child { grid-column: 1 / -1 } }
+
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 12px; font-weight: 600; z-index: 99; transition: .25s; display: flex; gap: 14px; align-items: center; pointer-events: none }
+.toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto }
+.toast button { background: none; border: 0; color: var(--bg); text-decoration: underline; font: inherit; cursor: pointer; padding: 4px }
+
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; animation: none !important } html { scroll-behavior: auto } }
+
+/* ---------- map ---------- */
+:root { --land: light-dark(#efe4d8, #2b221d); --land-edge: light-dark(#cdb8a4, #4a3b32) }
+.map-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start }
+.map-fig { background: var(--bg2); border-radius: var(--r); padding: clamp(8px, 2vw, 20px); position: sticky; top: 84px }
+.bd-map { width: 100%; height: auto; color: var(--land-edge); font-family: "Hind Siliguri", sans-serif; overflow: visible }
+.bd-map .land { fill: var(--land); stroke: var(--land-edge); stroke-width: 1.2; stroke-linejoin: round }
+.bd-map .pin { cursor: pointer }
+.bd-map .pin circle:not(.ring) { stroke: var(--bg); stroke-width: 2.5; transition: r .2s }
+.bd-map .pin text { fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: var(--land); stroke-width: 4px; stroke-linejoin: round }
+.bd-map .pin.cluster text.n { fill: #fff; stroke: none; font-weight: 700 }
+.bd-map .pin.off { cursor: default; opacity: .55 }
+.bd-map .pin:focus-visible { outline: none }
+.bd-map .pin:focus-visible circle:not(.ring), .bd-map .pin:hover:not(.off) circle:not(.ring) { stroke: var(--ink) }
+.bd-map .ring { fill: none; stroke-width: 3; animation: pulse 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center }
+@keyframes pulse { from { opacity: .9; transform: scale(.8) } to { opacity: 0; transform: scale(1.6) } }
+.bd-map .route { fill: none; stroke: var(--brick); stroke-width: 3; stroke-dasharray: 7 5; stroke-linejoin: round }
+.bd-map .stop-no circle { fill: var(--brick); stroke: var(--bg); stroke-width: 2 }
+.bd-map .stop-no text { fill: #fff; font-weight: 700 }
+.bd-map .scale rect { fill: var(--ink) }
+.bd-map .scale text { fill: var(--muted) }
+.map-card .cover { aspect-ratio: 16 / 7 }
+.map-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 6px }
+.map-list button { width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; min-height: 48px; padding: 6px 10px; border: 1px solid transparent; border-radius: 10px; background: none; color: var(--ink); font: 15px "Hind Siliguri", sans-serif; cursor: pointer }
+.map-list button:hover { background: var(--card) }
+.map-list button[aria-pressed=true] { background: var(--card); border-color: var(--ink) }
+.map-list .dot { width: 12px; height: 12px; border-radius: 50%; flex: none }
+.map-list small { display: block; color: var(--muted); font-size: 13px; line-height: 1.3 }
+.map-list b { font-weight: 600 }
+#dhaka-wrap { transition: box-shadow .3s }
+#dhaka-wrap.flash { box-shadow: 0 0 0 3px var(--brick) }
+.locator { max-width: 220px; margin: 0 auto }
+.bd-map.dhaka { max-width: 340px; margin: 0 auto; display: block }
+.bd-map.dhaka .pin text { stroke-width: 2.5px }
+@media (max-width: 860px) { .map-layout { grid-template-columns: 1fr } .map-fig { position: static } }
+@media (max-width: 600px) { .bd-map:not(.dhaka) .pin text { font-size: 17px } .bd-map .scale text { font-size: 15px } #map-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; width: 100% } #map-chips .chip { flex: none } }
+
+/* ---------- contact ---------- */
+.contact-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start }
+#contact-form { display: flex; flex-direction: column; gap: 6px }
+.topics { border: 0; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }
+.topics legend { font-weight: 600; font-size: 14px; margin-bottom: 8px; padding: 0 }
+.topic { position: relative; cursor: pointer }
+.topic input { position: absolute; opacity: 0; inset: 0; cursor: pointer }
+.topic span { display: block; height: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card) }
+.topic b { display: block; font-size: 16px }
+.topic small { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.4; margin-top: 2px }
+.topic input:checked + span { border: 2px solid var(--brick); padding: 13px 15px; background: color-mix(in srgb, var(--brick) 7%, var(--card)) }
+.topic input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px }
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+input:not([type=radio]):not([type=search]), textarea { min-height: 48px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 16px "Hind Siliguri", sans-serif; width: 100% }
+textarea { resize: vertical; line-height: 1.5 }
+[aria-invalid=true] { border-color: #c0392b !important; box-shadow: 0 0 0 1px #c0392b }
+.err { color: #c0392b; font-size: 14px; font-weight: 600; min-height: 1.4em; margin: 4px 0 6px }
+.msg-foot { display: flex; justify-content: space-between; gap: 12px; font-size: 14px }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden }
+.form-note { padding: 14px 16px; border-radius: 12px; margin: 4px 0 14px; font-size: 15px }
+.form-note.error { background: light-dark(#fde2dd, #4a1d16); color: light-dark(#7d1d0c, #ffd4cb) }
+#send { align-self: flex-start }
+.sent { padding: 32px; border-radius: var(--r); background: var(--bg2); border-top: 5px solid #1b5c45 }
+.sent h2 { margin-bottom: 10px }
+@media (max-width: 860px) { .contact-layout { grid-template-columns: 1fr } }
+@media (max-width: 600px) { .topics, .two-col { grid-template-columns: 1fr } }
+
+/* ---------- language ---------- */
+.lang-btn { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 15px "Hind Siliguri", sans-serif; cursor: pointer; flex: none }
+.lang-btn:hover { border-color: var(--brick); color: var(--brick) }
+.top .wrap { gap: 10px }
+:lang(bn) body, body:lang(bn) { line-height: 1.75 }
+:lang(bn) h1, :lang(bn) h2, :lang(bn) h3 { line-height: 1.3 }
+:lang(bn) .hero h1 { max-width: 18ch }
+:lang(bn) .stop::before { content: counter(stop, bengali) }
+:lang(bn) .suggest ol { list-style-type: bengali }
+:lang(bn) .story p { font-size: 18px }
+
+/* ---------- photos ---------- */
+.cover img { z-index: 1 }
+.cover .tag { z-index: 2 }
+.hero-fig { margin: 0 }
+.hero-fig figcaption { font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.45 }
+.hero-fig figcaption a { color: inherit }
+#photo-credits { font-size: 14px }

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map | Heritage Trail</title>
+<meta name="description" content="Every heritage site on one map of Bangladesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;650;750&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="map">
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <h1 data-i18n="map.h1">The map</h1>
+  <p class="lead" style="margin:12px 0 22px" data-i18n="map.lead">Where the fourteen places are. Filter by era, tap a pin for its story, or switch on your saved trail to see the route.</p>
+  <div class="filter-row">
+    <div class="chips" id="map-chips" data-i18n-aria="explore.eraAria" aria-label="Filter by era"></div>
+    <button class="chip" type="button" id="route-toggle" aria-pressed="false" data-i18n="map.route">Show my trail route</button>
+  </div>
+  <p class="muted" id="route-note" aria-live="polite" style="min-height:1.6em;margin:0 0 6px"></p>
+  <div class="map-layout">
+    <div class="map-fig" id="map"></div>
+    <aside>
+      <article class="card map-card" id="map-card"></article>
+      <div class="panel" id="dhaka-wrap" style="margin-top:18px"><h3 data-i18n="map.dhaka">Old Dhaka close-up</h3><div id="dhaka"></div></div>
+      <div class="panel"><h3 data-i18n="map.all">All places</h3><ul class="map-list" id="map-list"></ul></div>
+    </aside>
+  </div>
+  <p class="muted" style="font-size:14px;margin-top:18px" data-i18n="map.credit">Country outline: Natural Earth (public domain). Site positions: coordinates published for each site (see its sources).</p>
+</div></section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/data-bn.js"></script>
+<script src="js/map-data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

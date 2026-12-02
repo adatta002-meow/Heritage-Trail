@@ -1,0 +1,9 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+# Local secrets — never commit real hosting passwords
+php/config.local.php
+*.log

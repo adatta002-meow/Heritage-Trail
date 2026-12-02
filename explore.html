@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore | Heritage Trail</title>
+<meta name="description" content="Search and filter historic places of Bangladesh by era, type and division.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;650;750&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="explore">
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <h1 data-i18n="explore.h1">Explore the places</h1>
+  <p class="lead" style="margin:12px 0 28px" data-i18n="explore.lead">Search by name — in English or বাংলা — or narrow down by era, type of building and division.</p>
+  <div class="filters">
+    <label class="field"><span data-i18n="explore.search">Search</span><input type="search" id="q" data-i18n-ph="explore.ph" placeholder="Try “Lalbagh”, “temple” or “Dhaka”" autocomplete="off"></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <label class="field"><span data-i18n="explore.type">Type</span><select id="type"></select></label>
+      <label class="field"><span data-i18n="explore.division">Division</span><select id="division"></select></label>
+    </div>
+  </div>
+  <div class="filter-row">
+    <div class="chips" id="era-chips" data-i18n-aria="explore.eraAria" aria-label="Filter by era"></div>
+    <button class="chip" type="button" id="unesco" aria-pressed="false" data-i18n="explore.unesco">UNESCO World Heritage only</button>
+  </div>
+  <div class="result-line"><span id="count" aria-live="polite"></span><button class="btn small ghost" type="button" id="clear" hidden data-i18n="explore.clear">Clear filters</button></div>
+  <div class="grid" id="results"></div>
+</div></section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/data-bn.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

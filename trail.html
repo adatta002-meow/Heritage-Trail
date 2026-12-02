@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Trail | Heritage Trail</title>
+<meta name="description" content="Plan your own route through the heritage sites of Bangladesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;650;750&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="trail">
+<main id="main">
+
+<section class="band"><div class="wrap">
+  <h1 data-i18n="trail.h1">My trail</h1>
+  <p class="lead" style="margin:12px 0 28px" data-i18n="trail.lead">The places you save are kept in this browser. Put them in the order you'll visit, then copy the list to share.</p>
+  <div class="trail-layout">
+    <div>
+      <div id="trail-summary"></div>
+      <ol class="stops" id="stops"></ol>
+      <div class="trail-tools" id="trail-tools" hidden>
+        <button class="btn" type="button" id="copy-trail" data-i18n="trail.copy">Copy list</button>
+        <button class="btn ghost" type="button" id="sort-age" data-i18n="trail.sort">Sort oldest → newest</button>
+        <button class="btn ghost" type="button" id="clear-trail" data-i18n="trail.clear">Clear trail</button>
+      </div>
+      <textarea id="copy-fallback" hidden rows="6" style="width:100%;margin-top:14px;font:15px 'Hind Siliguri',sans-serif;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)" data-i18n-aria="trail.textAria" aria-label="Your trail as text"></textarea>
+      <div class="panel" id="trail-map" hidden style="margin-top:22px"></div>
+    </div>
+    <aside><h2 style="font-size:24px;margin-bottom:14px" data-i18n="trail.ready">Ready-made trails</h2><div id="suggested"></div></aside>
+  </div>
+</div></section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/data-bn.js"></script>
+<script src="js/map-data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

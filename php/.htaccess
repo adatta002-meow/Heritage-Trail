@@ -1,0 +1,4 @@
+# Block direct web access to settings and helper files (Apache / XAMPP).
+<FilesMatch "^(config|db|make-password)\.php$">
+    Require all denied
+</FilesMatch>

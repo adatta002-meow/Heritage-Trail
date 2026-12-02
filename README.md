@@ -71,3 +71,6 @@ Each site's photo comes from Wikimedia Commons under a free licence (CC BY, CC B
 - **Validation:** checked in the browser for quick feedback, and again on the server, which is the check that counts.
 - `php/.htaccess` stops Apache from serving `config.php`, `db.php` and `make-password.php` directly.
 - Tested on PHP 8.3 with MariaDB 10.11. XAMPP 8.2 ships PHP 8.2 and MariaDB 10.4, both supported.
+
+## Author
+Subrata — Department of Computer Science & Engineering, East West University, Dhaka.

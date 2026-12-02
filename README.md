@@ -43,6 +43,7 @@ php/config.php  database login, admin username + password hash, rate limit
 php/db.php      PDO connection and shared helpers
 php/contact.php receives the form: validates, rate-limits, saves with prepared statements
 php/admin/      the admin inbox (one file: index.php)
+docs/           project report (Word)
 ```
 
 ## Bangla / English
